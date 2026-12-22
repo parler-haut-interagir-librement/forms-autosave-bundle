@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=cb6be985667831475a5044dc4fb03b5a3c386033f797ca3dd9c711e534b03335 -->
+<!-- phil-dev source-sha256=06e1f621c27c5e6a03841fa1b324967a5576998de569884749644743f701beed -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,18 @@
 Tous les changements notables de `phil/forms-autosave-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.2-alpha - 2026-12-22
+
+### Retiré
+
+- La suggestion de `phil/ux-kit-shadcn`, abandonné : la recette `AutosaveStatus` vient de `phil/ux-kit-bundle` seul.
+
+### Sécurité
+
+- Refuse `twig/twig` avant la 3.32.1 quand il est installé : la version de sécurité de Twig du 2026-12-21 corrige les
+  avis sur les versions antérieures, qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé),
+  `CVE-2026-156288`, `CVE-2026-156285` et `CVE-2026-156286`.
 
 ## 0.4.1-alpha - 2026-12-18
 
