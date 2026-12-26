@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=06e1f621c27c5e6a03841fa1b324967a5576998de569884749644743f701beed -->
+<!-- phil-dev source-sha256=81d2cd24dd655284131b86506e7cc58ddd55538e8a4f360e25211435990e595d -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,25 @@
 Tous les changements notables de `phil/forms-autosave-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.5.0-alpha - 2026-12-26
+
+### Modifié
+
+- **Rupture.** Les erreurs des points de terminaison sont des problèmes de la RFC 9457, `application/problem+json`,
+  avec un `type` stable (`urn:phil:problem:draft:conflict`…) et un texte fixe, au lieu de `{"error": …}` avec le
+  message de l'exception. Les statuts sont les mêmes, et un `409` contient toujours `revision` ; le contrôleur de la
+  page ne lit rien d'autre.
+- Exige `phil/api-contract` 0.2 et `phil/api-contract-bundle` 0.3. La classe des réponses fonctionne sans enregistrer
+  le bundle.
+- Accepte `phil/safe-http` 0.6, la version mineure qu'ouvre sa branche principale, ainsi que 0.5.1.
+- Exige `phil/api-contract-bundle` 0.3.10-alpha ; les versions antérieures ne sont plus acceptées.
+
+### Corrigé
+
+- Un formulaire devenu trop long pour être gardé n'efface plus le brouillon conservé auparavant dans le navigateur : il
+  reste, et l'état le dit par le nouveau libellé `tooLargeKept`, en anglais et en français. Voir
+  [L'état](doc/fr/javascript.md#létat).
 
 ## 0.4.2-alpha - 2026-12-22
 
